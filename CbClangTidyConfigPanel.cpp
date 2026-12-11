@@ -59,7 +59,7 @@ CbClangTidyConfigPanel::CbClangTidyConfigPanel(wxWindow* parent)
     flsMain->Add(bszCbClangTidyApp, 1, wxLEFT | wxEXPAND, 5);
     lblCbClangTidyArgs = new wxStaticText(this, wxID_ANY, _("clang-tidy arguments:"), wxDefaultPosition, wxDefaultSize, 0, _T("wxID_ANY"));
     flsMain->Add(lblCbClangTidyArgs, 0, wxTOP | wxLEFT | wxALIGN_CENTER_VERTICAL, 5);
-    txtCbClangTidyArgs = new wxTextCtrl(this, ID_TXT_CLANG_TIDY_ARGS, _("--verbose --enable=all --enable=style --xml"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_TXT_CPP_CHECK_ARGS"));
+    txtCbClangTidyArgs = new wxTextCtrl(this, ID_TXT_CLANG_TIDY_ARGS, _("--checks='-*,clang-analyzer-*'"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_TXT_CPP_CHECK_ARGS"));
     txtCbClangTidyArgs->SetMinSize(wxSize(240, -1));
     flsMain->Add(txtCbClangTidyArgs, 1, wxTOP | wxLEFT | wxEXPAND, 5);
     lblCbClangTidyArgsComment = new wxStaticText(this, wxID_ANY, _("(insterted before file list)"), wxDefaultPosition, wxDefaultSize, 0, _T("wxID_ANY"));
@@ -86,7 +86,8 @@ CbClangTidyConfigPanel::CbClangTidyConfigPanel(wxWindow* parent)
     {
         txtCbClangTidyApp->SetValue(cfg->Read(_T("clang-tidy_app"),
                                               GetDefaultCbClangTidyExecutableName()));
-        txtCbClangTidyArgs->SetValue(cfg->Read(_T("clang-tidy_args")));
+        if (!cfg->Read(_T("clang-tidy_args")).IsEmpty())
+            txtCbClangTidyArgs->SetValue(cfg->Read(_T("clang-tidy_args")));
     }
 }
 
@@ -121,8 +122,7 @@ void CbClangTidyConfigPanel::OnApply()
         wxString app = txtCbClangTidyApp->GetValue();
         if (!app.IsEmpty())
             cfg->Write(_T("clang-tidy_app"), app);
-        if (!txtCbClangTidyArgs->GetValue().IsEmpty())
-            cfg->Write(_T("clang-tidy_args"), txtCbClangTidyArgs->GetValue());
+        cfg->Write(_T("clang-tidy_args"), txtCbClangTidyArgs->GetValue());
     }
 }
 
