@@ -29,9 +29,9 @@
     #include "projectmanager.h"
 #endif
 
-#include <wx/busyinfo.h>
 #include <wx/filedlg.h>
 #include <wx/filefn.h>
+#include <wx/progdlg.h>
 #include <wx/utils.h>
 
 #include "filefilters.h"
@@ -399,8 +399,11 @@ bool CbClangTidy::DoVersion(const wxString& app, const wxString& app_cfg)
 bool CbClangTidy::AppExecuteWithBusyBanner(const wxString& app, const wxString& CommandLine, wxArrayString& Output, wxArrayString& Errors)
 {
     wxWindowDisabler disableAll;
-    wxBusyInfo running(wxString::Format(_("Running %s... please wait (this may take several minutes)..."), app),
-                       Manager::Get()->GetAppWindow());
+    wxProgressDialog running(_("ClangTidy"),
+                             wxString::Format(_("Running %s... please wait (this may take several minutes)..."), app),
+                             100, Manager::Get()->GetAppWindow(),
+                             wxPD_APP_MODAL | wxPD_SMOOTH);
+    running.Pulse();
     return AppExecute(app, CommandLine, Output, Errors);
 }
 
