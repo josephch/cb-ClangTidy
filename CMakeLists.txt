@@ -15,6 +15,7 @@ include_directories("${CMAKE_SOURCE_DIR}/compiler-output-parser/compile-time-reg
 # Compiler flags:
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++20")
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall")
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(CODEBLOCKS REQUIRED codeblocks)
 if(CODEBLOCKS_INCLUDE_DIRS)
@@ -23,7 +24,7 @@ endif()
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${CODEBLOCKS_CFLAGS_OTHER}")
 find_package(wxWidgets REQUIRED)
 include(${wxWidgets_USE_FILE})
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fno-gnu-unique")
 
 # -------------------------------------------------------------------------------------------------
 
